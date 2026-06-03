@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1E9CC9">
+<title>État des lieux — FJT François Gomez</title>
+<style>
+/* CSS optimisé pour mobile et tablettes */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bleu:#1E9CC9;--bleu-cl:#e3f6fd;--txt:#1a1a18;--bg-app:#eef2f5;}
+body{font-family:sans-serif;background:var(--bg-app);padding:15px;}
+.card{background:#fff;border-radius:12px;padding:15px;margin-bottom:15px;box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+h1{color:var(--bleu);font-size:18px;margin-bottom:10px;}
+.field{margin-bottom:12px;}
+label{display:block;font-size:12px;font-weight:bold;margin-bottom:4px;}
+input,textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;}
+button{width:100%;padding:12px;background:var(--bleu);color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>FJT François Gomez - État des Lieux</h1>
+</header>
+
+<div class="card">
+  <div class="field"><label>Nom du Résident</label><input type="text" id="f_nom"></div>
+  <div class="field"><label>N° Logement</label><input type="text" id="f_logement"></div>
+</div>
+
+<div class="card">
+  <h3>Éléments à vérifier</h3>
+  <div class="field"><label>État des Murs</label><input type="text" placeholder="Bon / Moyen / Mauvais"></div>
+  <div class="field"><label>État du Sol</label><input type="text" placeholder="Bon / Moyen / Mauvais"></div>
+</div>
+
+<div class="card">
+  <button onclick="downloadJSON()">💾 Télécharger le rapport (JSON)</button>
+</div>
+
+<script>
+function downloadJSON() {
+  const data = {
+    resident: document.getElementById('f_nom').value,
+    logement: document.getElementById('f_logement').value,
+    date: new Date().toLocaleDateString()
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `EDL_${data.resident || 'nouveau'}.json`;
+  a.click();
+}
+</script>
+
+</body>
+</html>
